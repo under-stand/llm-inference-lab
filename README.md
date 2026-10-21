@@ -10,8 +10,8 @@ extra packages.
 
 ## Docs
 
-*  — schedule cap, continuous batching / PagedAttention, EP / Wide-EP, EPLB (problem → knob → observable → boundary)
-*  — staged path from current L20 evidence to multi-GPU MoE A/B
+* `docs/MECHANISMS.md` — schedule cap, continuous batching / PagedAttention, EP / Wide-EP, EPLB (problem → knob → observable → boundary)
+* `docs/LEARNING.md` — staged path from current L20 evidence to multi-GPU MoE A/B
 
 ## Current conclusions (L20 / vLLM 0.11.0)
 
