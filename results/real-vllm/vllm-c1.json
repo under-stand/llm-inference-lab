@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "requests": 8,
+    "successes": 8,
+    "errors": 0,
+    "wall_time_ms": 9693.945,
+    "throughput_rps": 0.825,
+    "generated_tokens": 256,
+    "latency_ms": {
+      "mean": 1211.532,
+      "p50": 1071.022,
+      "p95": 1803.492
+    },
+    "ttft_ms": {
+      "p50": 50.339,
+      "p95": 764.002
+    },
+    "tpot_ms": {
+      "mean": 33.032,
+      "p95": 33.535
+    },
+    "error_messages": []
+  },
+  "results": [
+    {
+      "ok": true,
+      "latency_ms": 2197.437,
+      "ttft_ms": 1148.171,
+      "tpot_ms": 33.847,
+      "completion_tokens": 32,
+      "text": "Paged KV cache divides the key-value (KV) cache into fixed-size pages to efficiently manage memory and reduce fragmentation. It allows dynamic allocation and deallocation of",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 1071.875,
+      "ttft_ms": 50.545,
+      "tpot_ms": 32.946,
+      "completion_tokens": 32,
+      "text": "Paged KV cache divides the key-value (KV) cache into fixed-size pages to efficiently manage memory and reduce fragmentation. It allows dynamic allocation and reuse of cache",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 1069.307,
+      "ttft_ms": 50.329,
+      "tpot_ms": 32.87,
+      "completion_tokens": 32,
+      "text": "Paged KV cache divides the key-value (KV) cache into fixed-size pages to efficiently manage memory and reduce fragmentation. It allows dynamic allocation and reuse of cache",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 1069.898,
+      "ttft_ms": 49.903,
+      "tpot_ms": 32.903,
+      "completion_tokens": 32,
+      "text": "Paged KV cache divides the key-value (KV) cache into fixed-size pages to efficiently manage memory and reduce fragmentation. It allows dynamic allocation and reuse of cache",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 1071.879,
+      "ttft_ms": 50.309,
+      "tpot_ms": 32.954,
+      "completion_tokens": 32,
+      "text": "Paged KV cache divides the key-value (KV) cache into fixed-size pages to efficiently manage memory and reduce fragmentation. It allows dynamic allocation and reuse of cache",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 1071.434,
+      "ttft_ms": 50.348,
+      "tpot_ms": 32.938,
+      "completion_tokens": 32,
+      "text": "Paged KV cache divides the key-value (KV) cache into fixed-size pages to efficiently manage memory and reduce fragmentation. It allows dynamic allocation and reuse of cache",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 1070.61,
+      "ttft_ms": 50.08,
+      "tpot_ms": 32.92,
+      "completion_tokens": 32,
+      "text": "Paged KV cache divides the key-value (KV) cache into fixed-size pages to efficiently manage memory and reduce fragmentation. It allows dynamic allocation and reuse of cache",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 1069.813,
+      "ttft_ms": 50.518,
+      "tpot_ms": 32.88,
+      "completion_tokens": 32,
+      "text": "Paged KV cache divides the key-value (KV) cache into fixed-size pages to efficiently manage memory and reduce fragmentation. It allows dynamic allocation and reuse of cache",
+      "error": null
+    }
+  ]
+}

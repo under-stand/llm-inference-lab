@@ -1,0 +1,8 @@
+[project]
+name = "llm-inference-lab"
+version = "0.1.0"
+description = "Dependency-light benchmark harness for OpenAI-compatible LLM servers"
+requires-python = ">=3.8"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

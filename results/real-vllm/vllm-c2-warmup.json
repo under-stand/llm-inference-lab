@@ -1,0 +1,86 @@
+{
+  "warmup": {
+    "requests": 2,
+    "successes": 2,
+    "errors": 0,
+    "wall_time_ms": 2142.304,
+    "throughput_rps": 0.934,
+    "generated_tokens": 64,
+    "unique_outputs": 1,
+    "latency_ms": {
+      "mean": 1617.441,
+      "p50": 1617.441,
+      "p95": 2088.457
+    },
+    "ttft_ms": {
+      "p50": 594.892,
+      "p95": 1072.847
+    },
+    "tpot_ms": {
+      "mean": 32.985,
+      "p95": 33.209
+    },
+    "error_messages": []
+  },
+  "summary": {
+    "requests": 4,
+    "successes": 4,
+    "errors": 0,
+    "wall_time_ms": 4179.389,
+    "throughput_rps": 0.957,
+    "generated_tokens": 128,
+    "unique_outputs": 1,
+    "latency_ms": {
+      "mean": 1830.267,
+      "p50": 2071.825,
+      "p95": 2102.032
+    },
+    "ttft_ms": {
+      "p50": 1068.547,
+      "p95": 1097.969
+    },
+    "tpot_ms": {
+      "mean": 32.42,
+      "p95": 32.531
+    },
+    "error_messages": []
+  },
+  "results": [
+    {
+      "ok": true,
+      "latency_ms": 1070.107,
+      "ttft_ms": 60.929,
+      "tpot_ms": 32.554,
+      "completion_tokens": 32,
+      "text": "Paged KV cache is a memory management technique used in large language models to efficiently store and retrieve key-value pairs across attention layers. It divides the KV cache into",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 2107.31,
+      "ttft_ms": 1103.002,
+      "tpot_ms": 32.397,
+      "completion_tokens": 32,
+      "text": "Paged KV cache is a memory management technique used in large language models to efficiently store and retrieve key-value pairs across attention layers. It divides the KV cache into",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 2072.123,
+      "ttft_ms": 1069.451,
+      "tpot_ms": 32.344,
+      "completion_tokens": 32,
+      "text": "Paged KV cache is a memory management technique used in large language models to efficiently store and retrieve key-value pairs across attention layers. It divides the KV cache into",
+      "error": null
+    },
+    {
+      "ok": true,
+      "latency_ms": 2071.528,
+      "ttft_ms": 1067.644,
+      "tpot_ms": 32.383,
+      "completion_tokens": 32,
+      "text": "Paged KV cache is a memory management technique used in large language models to efficiently store and retrieve key-value pairs across attention layers. It divides the KV cache into",
+      "error": null
+    }
+  ]
+}
