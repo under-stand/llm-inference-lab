@@ -43,7 +43,7 @@ if [[ "$ENFORCE_EAGER" == "1" || "$ENFORCE_EAGER" == "true" ]]; then
   args+=(--enforce-eager)
 fi
 if [[ -n "$LIMIT_MM" ]]; then
-  # Example: LIMIT_MM='image=0,video=0'
+  # Example: LIMIT_MM='{"image":0,"video":0}'
   args+=(--limit-mm-per-prompt "$LIMIT_MM")
 fi
 
