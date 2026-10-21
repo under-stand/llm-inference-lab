@@ -70,6 +70,22 @@ field records its own success/error counts, while `summary` contains only
 measured requests. The c2 result confirms that with `max_num_seqs=1`, adding a
 second client raises queueing time rather than improving per-request latency.
 
+## Mechanism interpretation (closed loop)
+
+What the warmup c1 vs c2 numbers mean, without new measurements:
+
+1. **Decode cost was stable.** TPOT stayed ~32–33 ms/token across cold/warm and c1/c2. The GPU was not suddenly slower under concurrency=2; each generated token still took about the same time once decoding started.
+
+2. **TTFT absorbed the queue.** With `--max-num-seqs=1`, the engine admits only one in-flight sequence. A second concurrent client waits. Measured TTFT for the waiting request therefore includes queue delay plus its own first-token work, which is why TTFT P95 jumped from ~51 ms (warm c1) to ~1.10 s (warm c2) while TPOT barely moved.
+
+3. **KV capacity ≠ effective concurrency.** The engine reported ~9.46 GiB KV (~103k tokens, nominally ~100× for a 1k context). That headroom was irrelevant under `max_num_seqs=1`: the schedule hard-cap, not free KV pages, set the concurrency ceiling for this run.
+
+4. **Warmup isolation matters.** Cold c1 showed higher TTFT and `unique_outputs=2`; after warmup + seed, outputs stabilized. Mixing cold start into "serving latency" would mis-attribute compile/cache effects to the scheduler.
+
+5. **Actionable next step.** Raise `max_num_seqs` and re-run the same prompt/seed/warmup matrix (see `PLAN-max-num-seqs.md`). Expect TTFT under concurrency>1 to fall if queueing was the dominant term; if it does not, investigate other serializing settings before blaming model size.
+
+This is the evidence chain used in the resume bullet: phenomenon → config (`max_num_seqs`) → mechanism (queue vs decode) → planned counter-experiment.
+
 ## Reproducibility limits
 
 The test container includes vLLM 0.11.0 and TensorRT Python bindings but no

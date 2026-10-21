@@ -8,6 +8,14 @@ The client uses only the Python standard library. A local mock server is
 included so the benchmark and report pipeline can be tested without a model or
 extra packages.
 
+## Current conclusions (L20 / vLLM 0.11.0)
+
+- Warm concurrency 1: ~0.937 RPS, TTFT P95 ~51.4 ms, TPOT ~32.8 ms (`results/real-vllm/`).
+- Warm concurrency 2 with `max_num_seqs=1`: TTFT P95 ~1.10 s while TPOT stays flat → **queueing under a schedule cap**, not decode collapse.
+- KV cache was large enough on paper; effective concurrency was still capped by `max_num_seqs`.
+- Next experiment (planned, not run): sweep `max_num_seqs` — see `results/real-vllm/PLAN-max-num-seqs.md` and `scripts/run_max_num_seqs_matrix.sh`.
+
+
 ## Quick start
 
 ```bash
@@ -34,7 +42,7 @@ Both servers can expose the same endpoint shape. Start one server separately,
 then point the harness at it:
 
 ```bash
-MODEL=/models/Qwen2.5-7B-Instruct bash scripts/start_vllm.sh
+MODEL=/models/Qwen2.5-7B-Instruct MAX_NUM_SEQS=4 bash scripts/start_vllm.sh
 # or
 MODEL=/models/Qwen2.5-7B-Instruct PORT=30000 bash scripts/start_sglang.sh
 ```

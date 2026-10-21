@@ -9,3 +9,8 @@ results/*.json
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
+
+# Matrix dumps: keep plans tracked; commit curated JSON deliberately
+results/real-vllm/matrix/*.json
+results/real-vllm/matrix/*.txt
+!results/real-vllm/PLAN-max-num-seqs.md
