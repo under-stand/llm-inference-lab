@@ -8,6 +8,11 @@ The client uses only the Python standard library. A local mock server is
 included so the benchmark and report pipeline can be tested without a model or
 extra packages.
 
+## Docs
+
+*  — schedule cap, continuous batching / PagedAttention, EP / Wide-EP, EPLB (problem → knob → observable → boundary)
+*  — staged path from current L20 evidence to multi-GPU MoE A/B
+
 ## Current conclusions (L20 / vLLM 0.11.0)
 
 - Warm concurrency 1: ~0.937 RPS, TTFT P95 ~51.4 ms, TPOT ~32.8 ms (`results/real-vllm/`).
