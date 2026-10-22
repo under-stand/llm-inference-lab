@@ -23,8 +23,10 @@ marketing percentages from elsewhere into conclusions.
 | **Boundary** | If TPOT also blows up, look at compute/memory bandwidth, not only the queue |
 
 Evidence: warm c1 vs c2 with `max_num_seqs=1` in `results/real-vllm/EXPERIMENT.md`
-(Mechanism interpretation). Planned sweep: `PLAN-max-num-seqs.md` +
-`scripts/run_max_num_seqs_matrix.sh`.
+(Mechanism interpretation). **Sweep completed 2026-10-21** — curated table
+`results/real-vllm/matrix/SUMMARY.md`; recommend `max_num_seqs=4` for the short-text
+L20 AWQ config (MNS 8 ≈ MNS 4 at concurrency ≤ 4). Plan archive:
+`PLAN-max-num-seqs.md` + `scripts/run_max_num_seqs_matrix.sh`.
 
 ---
 

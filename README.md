@@ -18,7 +18,7 @@ extra packages.
 - Warm concurrency 1: ~0.937 RPS, TTFT P95 ~51.4 ms, TPOT ~32.8 ms (`results/real-vllm/`).
 - Warm concurrency 2 with `max_num_seqs=1`: TTFT P95 ~1.10 s while TPOT stays flat → **queueing under a schedule cap**, not decode collapse.
 - KV cache was large enough on paper; effective concurrency was still capped by `max_num_seqs`.
-- Next experiment (planned, not run): sweep `max_num_seqs` — see `results/real-vllm/PLAN-max-num-seqs.md` and `scripts/run_max_num_seqs_matrix.sh`.
+- **`max_num_seqs` matrix completed 2026-10-21** (12 cells): raising the cap restores TTFT under concurrency and scales RPS (~3.37 at c4). **Recommend `max_num_seqs=4`** for this short-text AWQ setup (MNS 8 ≈ MNS 4 at concurrency ≤ 4). See `results/real-vllm/matrix/SUMMARY.md` and `PLAN-max-num-seqs.md`.
 
 
 ## Quick start

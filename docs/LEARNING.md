@@ -12,7 +12,7 @@ Prefer writing into `results/.../EXPERIMENT.md` the same day over chat notes.
 - [ ] Re-read Mechanism interpretation in `results/real-vllm/EXPERIMENT.md`
 - [ ] Draw a 5-box mental model: client → queue → scheduler (`max_num_seqs`) → decode → KV
 - [ ] Oral drill (90s): why warm c2 TTFT jumped while TPOT stayed flat
-- [ ] Run or schedule `scripts/run_max_num_seqs_matrix.sh` when the L20 is free; fill PLAN results
+- [x] Run `scripts/run_full_max_num_seqs_sweep.sh` (2026-10-21); results in `results/real-vllm/matrix/SUMMARY.md`
 
 Exit criteria: you can explain c1/c2 without opening the JSON.
 

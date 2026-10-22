@@ -86,6 +86,32 @@ What the warmup c1 vs c2 numbers mean, without new measurements:
 
 This is the evidence chain used in the resume bullet: phenomenon → config (`max_num_seqs`) → mechanism (queue vs decode) → planned counter-experiment.
 
+## max_num_seqs matrix (2026-10-21)
+
+Closed-loop follow-up to the mechanism interpretation above. Full curated table:
+`matrix/SUMMARY.md`. Grid: `max_num_seqs` ∈ {1,2,4,8} × concurrency ∈ {1,2,4};
+fixed `max_model_len=1024`, `gpu_memory_utilization=0.60`, `enforce_eager`,
+`max_num_batched_tokens=1024`, warmup=2, measured=4, seed=17, `max_tokens=32`.
+
+### Headline cells
+
+| max_num_seqs | concurrency | RPS | TTFT P95 ms | TPOT mean ms |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 0.927 | 51.6 | 33.13 |
+| 1 | 2 | 0.939 | 1116.2 | 33.03 |
+| 1 | 4 | 0.935 | 3094.8 | 33.03 |
+| 4 | 4 | 3.372 | 119.3 | 34.38 |
+| 8 | 4 | 3.373 | 120.0 | 34.37 |
+
+### Results vs hypothesis
+
+1. **Confirmed:** raising `max_num_seqs` drops TTFT under concurrency > 1 while TPOT stays ~33–35 ms.
+2. **Throughput scales** with admitted concurrency once the schedule cap ≥ client concurrency (c4 ≈ 3.37 RPS).
+3. **MNS 4 ≈ MNS 8** on this grid — no further win at concurrency ≤ 4; no OOM.
+4. **Recommendation:** `max_num_seqs=4` for this short-text L20 AWQ setup; keep 8 as headroom only.
+
+See also `PLAN-max-num-seqs.md` (status updated to completed).
+
 ## Reproducibility limits
 
 The test container includes vLLM 0.11.0 and TensorRT Python bindings but no

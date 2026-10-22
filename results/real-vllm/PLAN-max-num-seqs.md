@@ -1,7 +1,7 @@
-# Plan: max_num_seqs sweep (not yet run)
+# Plan: max_num_seqs sweep — COMPLETED
 
-Status: **plan only** — no new numbers until the matrix below is executed.
-Goal: close the loop from the warmup c1/c2 observation (`max_num_seqs=1` → queueing, not compute saturation).
+Status: **completed** 2026-10-21 (Asia/Shanghai). Curated results: `matrix/SUMMARY.md`.
+Original hypothesis retained below for the evidence chain.
 
 ## Hypothesis
 
@@ -13,73 +13,56 @@ With KV cache capacity already large (~9.46 GiB / ~103k tokens on the L20 run), 
 
 If TTFT stays high after raising `max_num_seqs`, look for other serializing flags (`enforce_eager`, single-GPU sync, client-side limits) before blaming KV size.
 
-## Fixed factors (match EXPERIMENT.md when possible)
+## Outcome (2026-10-21)
+
+| Decision rule | Result |
+| --- | --- |
+| Confirmed scheduling bottleneck | **Yes** — TTFT collapsed when `max_num_seqs ≥ concurrency`; TPOT flat ~33–35 ms |
+| New compute bottleneck | **Not yet** on this grid — MNS 4 and 8 match at concurrency 4 (~3.37 RPS) |
+| KV / memory wall | **No** — no OOM/preemption in the 12 cells |
+
+**Recommended default:** `max_num_seqs=4` for this short-text AWQ L20 config; see `matrix/SUMMARY.md` caveats.
+
+## Fixed factors (as run)
 
 | Factor | Value |
 | --- | --- |
 | GPU | NVIDIA L20 |
-| Model | Same AWQ checkpoint as EXPERIMENT.md (or document a deliberate change) |
-| vLLM | Record exact version |
+| Model | Qwen3-VL-30B-A3B-Instruct AWQ 4-bit |
+| vLLM | 0.11.0 |
 | Prompt | `Explain KV cache paging in three sentences.` |
 | `max_tokens` | 32 |
 | `temperature` | 0 |
 | `seed` | 17 |
-| Warmup | 2 (excluded from measured summary) |
-| Measured requests | ≥4 per cell (8+ preferred if GPU time allows) |
-| `gpu_memory_utilization` | 0.60 (or record if changed) |
-| Multimodal | disabled for text-only (`image=0,video=0`) if applicable |
+| Warmup | 2 |
+| Measured requests | 4 per cell |
+| `gpu_memory_utilization` | 0.60 |
+| Multimodal | disabled (`image=0,video=0`) |
 
-## Sweep grid
-
-Vary **one server setting at a time**: restart vLLM for each `max_num_seqs`.
+## Sweep grid (executed)
 
 | Server `max_num_seqs` | Client concurrency |
 | ---: | --- |
-| 1 (baseline, already have warm c1/c2) | 1, 2, 4 |
+| 1 | 1, 2, 4 |
 | 2 | 1, 2, 4 |
 | 4 | 1, 2, 4 |
 | 8 | 1, 2, 4 |
 
-Optional later (only after the grid above): change `max_num_batched_tokens`, enable CUDA graphs (`enforce_eager=false`), or long prompts.
+Runner: `scripts/run_full_max_num_seqs_sweep.sh`.
 
-## How to run
+## How to re-run
 
 ```bash
-# Terminal A — example for max_num_seqs=4
-MODEL=/path/to/model \
-MAX_NUM_SEQS=4 \
-MAX_MODEL_LEN=1024 \
-GPU_MEMORY_UTILIZATION=0.60 \
-ENFORCE_EAGER=1 \
-LIMIT_MM='image=0,video=0' \
-bash scripts/start_vllm.sh
+# Full Docker restart × MNS grid (L20 lab checkout)
+bash scripts/run_full_max_num_seqs_sweep.sh
 
-# Terminal B — client sweep tagged with the same SERVER_MAX_NUM_SEQS
-cd /path/to/llm-inference-lab
+# Or client-only against an already-running server:
 MODEL=<served-model-id> \
 SERVER_MAX_NUM_SEQS=4 \
-BASE_URL=http://127.0.0.1:8000 \
+BASE_URL=http://127.0.0.1:18081 \
 bash scripts/run_max_num_seqs_matrix.sh
 ```
 
-Artifacts land in `results/real-vllm/matrix/` (gitignored JSON under `results/*.json` except `real-vllm/`; matrix JSON under `real-vllm/matrix/` will be tracked once committed — keep only intentional runs).
-
-Update `.gitignore` if you want matrix dumps local-only until curated.
-
-## Metrics to record per cell
-
-- Throughput RPS, latency P50/P95
-- TTFT P50/P95, TPOT mean/P95
-- `unique_outputs` (seed=0 / temperature=0 should stay 1 after warmup)
-- Server log lines for KV size and any preemption
-- Optional: `nvidia-smi` utilization / memory during the measured window
-
-## Decision rules (for the write-up)
-
-- **Confirmed scheduling bottleneck**: TTFT drops sharply when `max_num_seqs` ≥ concurrency, TPOT flat.
-- **New compute bottleneck**: throughput rises then flattens; TPOT increases with concurrency.
-- **KV / memory wall**: OOMs, preemption, or KV utilization warnings appear before compute saturates.
-
 ## Resume / interview talking point
 
-One sentence: "I used TTFT vs TPOT under controlled `max_num_seqs` to separate queueing from decode cost, then swept the schedule limit to show when the bottleneck moves."
+"I used TTFT vs TPOT under controlled `max_num_seqs` to separate queueing from decode cost, then swept the schedule limit and showed TTFT recover and RPS scale once the cap meets concurrency — recommending `max_num_seqs=4` for this L20 short-text setup."
