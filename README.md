@@ -11,6 +11,7 @@ extra packages.
 ## Docs
 
 * `docs/MECHANISMS.md` — schedule cap, continuous batching / PagedAttention, EP / Wide-EP, EPLB (problem → knob → observable → boundary)
+* `docs/V1_SOURCE_AUDIT.md` — line-accurate vLLM `0.11.0` V1 unified scheduler (`scheduler.py`), paged KV `block_table -> slot_mapping` translation, and L20 empirical reconciliation (`max_num_seqs` queueing vs `#64460` ISL over-admission preemption churn & `#63399` workspace-to-KV conservation)
 * `docs/LEARNING.md` — staged path from current L20 evidence to multi-GPU MoE A/B
 
 ## Current conclusions (L20 / vLLM 0.11.0)
@@ -19,6 +20,10 @@ extra packages.
 - Warm concurrency 2 with `max_num_seqs=1`: TTFT P95 ~1.10 s while TPOT stays flat → **queueing under a schedule cap**, not decode collapse.
 - KV cache was large enough on paper; effective concurrency was still capped by `max_num_seqs`.
 - **`max_num_seqs` matrix completed 2026-10-21** (12 cells): raising the cap restores TTFT under concurrency and scales RPS (~3.37 at c4). **Recommend `max_num_seqs=4`** for this short-text AWQ setup (MNS 8 ≈ MNS 4 at concurrency ≤ 4). See `results/real-vllm/matrix/SUMMARY.md` and `PLAN-max-num-seqs.md`.
+- **Two-sided `max_num_seqs` envelope verified against vLLM V1 source & L20 KV-saturated experiments**:
+  - Too low (`MNS < concurrency`, `scheduler.py:337`): artificial waiting queue spikes TTFT (`51.6 ms -> 1116.2 ms`) with flat TPOT (`~33 ms`).
+  - Too high (`MNS > floor(KV_pool_tokens / E[ISL + OSL])`, `scheduler.py:423,471` -> `271`): ISL-only admission over-commits a tight `3,392`-token (`212`-block) pool (`ISL=404, OSL=256`), causing **23 LIFO preemptions** (`num_computed_tokens = 0` recompute) at `MNS=16` vs **0 preemptions** at peak-fit `MNS=5`.
+  - Startup workspace conservation (`#63399`): shrinking FlashInfer workspace `256 MiB -> 32 MiB` on `Qwen2.5-1.5B` BF16 (`448 KiB/block`) recovers **`+512` KV blocks** (`59,970 -> 60,482`), matching `224 MiB / 448 KiB = 512.0` exactly.
 
 
 ## Quick start
@@ -35,10 +40,11 @@ python3 -m llmbench.benchmark \
   --output results/mock.json
 ```
 
-Run the built-in tests:
+Run the built-in tests and V1 scheduler / block-table mechanism simulator:
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 -m llmbench.v1_scheduler_sim
 ```
 
 ## Real vLLM/SGLang endpoint

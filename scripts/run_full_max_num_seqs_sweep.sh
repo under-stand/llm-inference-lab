@@ -2,10 +2,10 @@
 # Full max_num_seqs matrix: restart vLLM per MNS, then client concurrencies.
 set -euo pipefail
 
-LAB="/mnt/sample03/lijiegang/lijiegang_l20/l20-03-img/projects/llm-inference-lab"
-MODEL_HOST="/data3/luyunli/agent/opensource_model/cyankiwi/Qwen3-VL-30B-A3B-Instruct-AWQ-4bit"
-IMAGE="qwen3-l20-infer:20260717-v3-agent"
-CNAME="lijiegang-vllm-mns-sweep"
+LAB="${LAB:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+MODEL_HOST="${MODEL_HOST:?set MODEL_HOST to the host checkpoint directory}"
+IMAGE="${IMAGE:-vllm/vllm-openai:v0.11.0}"
+CNAME="${CNAME:-vllm-mns-sweep}"
 PORT=18081
 SERVED_NAME="qwen3-vl-awq"
 OUT_DIR="$LAB/results/real-vllm/matrix"
