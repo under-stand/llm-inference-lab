@@ -21,3 +21,5 @@ jobs:
         run: python -m llmbench.kv_bandwidth_sched
       - name: Run W5-W10 mathematical foundation verifications
         run: python -m llmbench.prob_and_sampling_math
+      - name: Run Looped Floodgates & Hybrid Gated-DeltaNet analyses
+        run: python -m llmbench.looped_and_hybrid_models
