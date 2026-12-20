@@ -13,6 +13,7 @@ extra packages.
 * `docs/MECHANISMS.md` — schedule cap, continuous batching / PagedAttention, EP / Wide-EP, EPLB (problem → knob → observable → boundary)
 * `docs/V1_SOURCE_AUDIT.md` — line-accurate vLLM `0.11.0` V1 unified scheduler (`scheduler.py`), paged KV `block_table -> slot_mapping` translation, and L20 empirical reconciliation (`max_num_seqs` queueing vs `#64460` ISL over-admission preemption churn & `#63399` workspace-to-KV conservation)
 * `docs/FRONTIER_KV_AND_SELECTIVE_ATTN.md` — executable first-principles models of **BraidKV** (`arXiv:2612.16196`, tool-aware suffix bandwidth-demand KV placement across HBM/DRAM/SSD) and **Ark** (`arXiv:2612.06276`, write-time packed selective softmax + linear recurrent shared normalizer avoiding the `1 - (1 - alpha)^32` SIMT warp-divergence trap)
+* `docs/MATH_FOUNDATIONS_VERIFIED.md` — executable proofs for strictly proper scoring rules (`CE / KL / Spherical / RPS` -> `RLCD`), high-dimensional `<q, k> / sqrt(d)` entropy & Jacobian collapse, lossless speculative decoding (`1 - D_TV`, Pinsker bound, `E[X]`), and Störmer–Verlet symplectic heavy-ball momentum (`arXiv:2612.10227`)
 * `docs/LEARNING.md` — staged path from current L20 evidence to multi-GPU MoE A/B
 
 ## Current conclusions (L20 / vLLM 0.11.0)
@@ -47,6 +48,7 @@ Run the built-in tests and V1 scheduler / block-table mechanism simulator:
 python3 -m unittest discover -s tests -v
 python3 -m llmbench.v1_scheduler_sim
 python3 -m llmbench.kv_bandwidth_sched
+python3 -m llmbench.prob_and_sampling_math
 ```
 
 ## Real vLLM/SGLang endpoint
