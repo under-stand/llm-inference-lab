@@ -16,6 +16,7 @@ extra packages.
 * `docs/MATH_FOUNDATIONS_VERIFIED.md` — executable proofs for strictly proper scoring rules (`CE / KL / Spherical / RPS` -> `RLCD`), high-dimensional `<q, k> / sqrt(d)` entropy & Jacobian collapse, lossless speculative decoding (`1 - D_TV`, Pinsker bound, `E[X]`), and Störmer–Verlet symplectic heavy-ball momentum (`arXiv:2612.10227`)
 * `docs/LOOPED_AND_HYBRID_MODELS.md` — analytical & simulation models for **Looped Transformer + Floodgates** parallel `[MASK]` multi-token drafting (`arXiv:2610.40325`, `arXiv:2611.33896`) and **Olmicro (`80% Gated DeltaNet + 20% Full Attention`) vs ModernBERT (`2/3 Local + 1/3 Global`)** context-length crossover
 * `llmbench/wide_ep_and_hybrid_serving.py` — pure-stdlib executable models (`v0.2.0`) for **DeepSeek V4 / DeepInfer Wide-EP (`EP64..128`) All-to-All vs HBM Decode Roofline**, **Homogeneous EPLB**, **Topology-Aware Asymmetric-Fabric EPLB (`C12` live 3-node `Blackwell + Ada` calibration defeating the `2.66x` topology-blind trap)**, **Heterogeneous PD Disaggregation KV Wire Break-Even (`BF16` vs `FP8` vs `2KB-INT4`)**, **SWA-128 YOCO vs `3:1` Per-Column `FP8` `Gated-DeltaNet` (`12.38 MiB/seq`) Memory Footprint**, **DSpark Confidence-Scheduled Variable-Length MTP Goodput**, and **PivotRL Variance-Ranked Rollout Surgery + Critic/GRPO Crossover `N*` (`C13`)**
+* `llmbench/mla_and_thin_matmul_roofline.py` — pure-stdlib executable models (`v0.3.0`) synced with `polymorphic-kernel-lab v1.4.0–v1.5.0`: **1M-context 4-architecture KV capacity** (`Dense GQA-8 BF16` vs `SWA-4096` vs `Pure Mamba-2 SSM` vs `3:1 GDN FP8 + Absorbed-MLA INT4+FP8 354 B/tok`, `~46x` reduction with exact global attention), **single-pass `#28` (`1.000x`) vs multi-pass `#27` (`4.8136x`) Absorbed-MLA + `96 MiB` L2 residency cliff (`142,179` tokens)**, and **Thin-MatMul Decode Roofline vs Bilinear FMM falsification** (`M <= 64` memory-bound slowdown vs `W4A16` win)
 * `docs/LEARNING.md` — staged path from current L20 evidence to multi-GPU MoE A/B
 
 ## Current conclusions (L20 / vLLM 0.11.0)
@@ -52,6 +53,7 @@ python3 -m llmbench.v1_scheduler_sim
 python3 -m llmbench.kv_bandwidth_sched
 python3 -m llmbench.prob_and_sampling_math
 python3 -m llmbench.looped_and_hybrid_models
+python3 -m llmbench.mla_and_thin_matmul_roofline
 ```
 
 ## Real vLLM/SGLang endpoint
