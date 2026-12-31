@@ -23,3 +23,5 @@ jobs:
         run: python -m llmbench.prob_and_sampling_math
       - name: Run Looped Floodgates & Hybrid Gated-DeltaNet analyses
         run: python -m llmbench.looped_and_hybrid_models
+      - name: Run Wide-EP, Heterogeneous EPLB, PD Wire & PivotRL analyses
+        run: python -m llmbench.wide_ep_and_hybrid_serving
